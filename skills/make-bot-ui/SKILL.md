@@ -1,5 +1,5 @@
 ---
-name: Make Bot UI
+name: make-bot-ui
 description: >-
   Unsupported on Claude Code. Upstream built a custom UI that wakes a bot
   over a webhook routine. Read only to learn why it does not apply here.

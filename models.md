@@ -9,15 +9,9 @@ hillclimb: inherit
 judgment and prose: inherit
 hardest tasks: inherit
 fast mechanical edits: sonnet
-how explorer: sonnet
 how explainer: inherit
-why investigators: sonnet
-why synthesizer: inherit
-reflect tooling: sonnet
-reflect judgment, divergent, synthesizer: inherit
 arena runners: inherit, sonnet
 arena cross-judge pool: inherit, sonnet
 swarm workers: sonnet
-architect runners: inherit, sonnet
 interrogate reviewers: inherit, sonnet
 recall explorers: sonnet
