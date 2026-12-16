@@ -19,11 +19,11 @@ The default role-to-model mapping is the shape shown in step 5 below. If `~/.cla
 
 ### 3. Show the roles and confirm
 
-Show every role with its value, marking any value that needs a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the values from step 1 as the options. Use `AskUserQuestion` rather than free text. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena selects one value from it, preferring `codex` for a different family. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+Show every role with its value, marking any value that needs a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the values from step 1 as the options. Use `AskUserQuestion` rather than free text. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena selects one value from it, preferring `codex` for a different family. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 4. Validate
 
-Every value written must be in step 1's list. `codex` must not appear on a writer role (the code playbooks, `fast mechanical edits`, `arena runners`, `architect runners`), and must not appear anywhere if `command -v codex` failed. If a choice breaks either rule, stop and ask again.
+Every value written must be in step 1's list. `codex` must not appear on a writer role (the code playbooks, `fast mechanical edits`, `arena runners`), and must not appear anywhere if `command -v codex` failed. If a choice breaks either rule, stop and ask again.
 
 ### 5. Write the file
 
@@ -41,16 +41,10 @@ hillclimb: inherit
 judgment and prose: inherit
 hardest tasks: inherit
 fast mechanical edits: sonnet
-how explorer: sonnet
 how explainer: inherit
-why investigators: sonnet
-why synthesizer: inherit
-reflect tooling: sonnet
-reflect judgment, divergent, synthesizer: inherit
 arena runners: inherit, sonnet
 arena cross-judge pool: inherit, codex
 swarm workers: sonnet
-architect runners: inherit, sonnet
 interrogate reviewers: inherit, codex
 ```
 
@@ -61,3 +55,7 @@ Tell the user the file was written and that the next pstack skill run reads it. 
 ### 7. Offer a verification skill (optional)
 
 Check whether the project has a way to drive the real app for proof (a `verify-*` skill, or an existing harness). If not, offer once: "want a project-local verification skill, so agents can drive the app the way a user does and prove changes work? I can generate one with the create-verification-skill skill." On yes, read and follow `~/.claude/pstack/skills/create-verification-skill/SKILL.md`. On no, move on without pushing.
+
+### 8. Offer a formal verification skill (optional)
+
+Check whether the project already has a formal verification skill (a project skill that runs a model checker, a proof, or another verifier against the code). If not, offer once: "want a formal verification skill, so agents can prove a key property of your code holds in every case in scope, not only the cases tests reach? I can generate one with the create-formal-verification-skill skill." On yes, read and follow `~/.claude/pstack/skills/create-formal-verification-skill/SKILL.md`. On no, move on without pushing.
